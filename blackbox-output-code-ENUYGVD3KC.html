@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, [Crush's Name]! 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-in;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .quote {
+            font-style: italic;
+            font-size: 1.5em;
+            color: #4ecdc4;
+            margin: 20px 0;
+            opacity: 0;
+            animation: slideIn 1s ease-out forwards;
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin: 20px 0;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: explode 2s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .quote { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="container">
+        <h1>Happy New Year, [Crush's Name]! 🎉💖</h1>
+        <p>As the clock strikes midnight and a new chapter begins, I wanted to wish you a year filled with joy, love, and endless adventures. You're the spark that lights up my world, and I hope this year brings you closer to all your dreams. Here's a little something to make you smile:</p>
+        <div class="quote" id="quoteDisplay">Click the button below for a cute quote! 🌟</div>
+        <button onclick="showRandomQuote()">Reveal a Heartwarming Quote</button>
+        <p>With all my heart,<br>Your Secret Admirer 😊</p>
+    </div>
+
+    <script>
+        const quotes = [
+            "May this New Year bring you as much happiness as you bring to others. You're my favorite kind of magic. ✨",
+            "Here's to new beginnings, sweet surprises, and a year where every day feels like a hug from you. 💕",
+            "Wishing you a year as cute and wonderful as your smile. Let's make some unforgettable memories together! 🌸",
+            "In this new chapter, may love bloom like fireworks in the sky, and may you always feel cherished. 🎆",
+            "You're the reason my heart skips a beat. Happy New Year—let's dance through it hand in hand! 🕺💃",
+            "May your New Year be filled with laughter, love, and all the cuddly moments you deserve. You're adorable! 🐾",
+            "To my crush: Here's to a year of sweet nothings, stolen glances, and hearts beating in sync. ❤️",
+            "Wishing you a New Year that's as warm and fuzzy as a blanket fort on a rainy day—with me in it! ☕",
+            "May this year be your canvas, and may I be the paint that colors it with joy and romance. 🎨💖",
+            "Happy New Year! You're the cutest thing that's ever happened to me. Let's make 2024 unforgettable. 🌟"
+        ];
+
+        function showRandomQuote() {
+            const quoteElement = document.getElementById('quoteDisplay');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteElement.textContent = randomQuote;
+            quoteElement.style.animation = 'none';
+            setTimeout(() => quoteElement.style.animation = 'slideIn 1s ease-out', 10);
+        }
+
+        // Simple fireworks animation
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            document.getElementById('fireworks').appendChild(firework);
+            setTimeout(() => firework.remove(), 2000);
+        }
+        setInterval(createFirework, 500);
+    </script>
+</body>
+</html>
